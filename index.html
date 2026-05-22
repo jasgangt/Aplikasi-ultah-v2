@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ulang Tahun - SMP Negeri 6 Kalukku</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="confetti-wrap" id="confetti"></div>
+
+  <div class="container">
+    <header>
+      <div class="school-badge">🎓 SMP Negeri 6 Kalukku</div>
+      <h1>Ulang Tahun</h1>
+      <p class="subtitle" id="headerSubtitle">248 Siswa · 21 Guru & Staf</p>
+    </header>
+
+    <!-- Notif banner -->
+    <div class="notif-banner" id="notifBanner" style="display:none">
+      <span class="notif-icon">🔔</span>
+      <div class="notif-text">
+        <strong>Aktifkan Notifikasi</strong>
+        <span>Dapatkan pengingat ulang tahun setiap hari</span>
+      </div>
+      <button class="notif-allow-btn" onclick="requestNotifPermission()">Izinkan</button>
+      <button class="notif-close-btn" onclick="dismissNotifBanner()">✕</button>
+    </div>
+
+    <!-- Notif status -->
+    <div class="notif-status" id="notifStatus" style="display:none">
+      <span id="notifStatusIcon">🔔</span>
+      <span id="notifStatusText">Notifikasi aktif</span>
+      <button class="notif-test-btn" onclick="sendTestNotif()">Tes Notif</button>
+    </div>
+
+    <!-- Date card -->
+    <div class="date-card" id="dateCard">
+      <div class="date-icon">🎂</div>
+      <div class="date-info">
+        <div class="date-label">Hari ini</div>
+        <div class="date-value" id="todayDisplay">—</div>
+      </div>
+      <div class="date-count">
+        <div class="count-num" id="todayCount">0</div>
+        <div class="count-label">Orang</div>
+      </div>
+    </div>
+
+    <!-- Filter tabs: category -->
+    <div class="filter-tabs" id="categoryTabs">
+      <button class="filter-tab active" onclick="setCategory('all')"   id="tabAll">Semua</button>
+      <button class="filter-tab"        onclick="setCategory('siswa')" id="tabSiswa">👨‍🎓 Siswa</button>
+      <button class="filter-tab"        onclick="setCategory('guru')"  id="tabGuru">👨‍🏫 Guru</button>
+      <button class="filter-tab"        onclick="setCategory('staf')"  id="tabStaf">🧑‍💼 Staf</button>
+    </div>
+
+    <!-- Nav buttons -->
+    <div class="nav-btns">
+      <button class="nav-btn active" onclick="showMode('today')"  id="btnToday">🎉 Hari Ini</button>
+      <button class="nav-btn"        onclick="showMode('date')"   id="btnDate">📅 Tanggal</button>
+      <button class="nav-btn"        onclick="showMode('search')" id="btnSearch">🔍 Cari</button>
+      <button class="nav-btn"        onclick="showMode('all')"    id="btnAll">📋 Semua</button>
+    </div>
+
+    <!-- Date picker -->
+    <div class="date-picker-wrap" id="datePicker">
+      <input type="date" id="customDate" onchange="filterByDate()" />
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrap" id="searchWrap" style="display:none">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Ketik nama..." oninput="filterByName()" />
+    </div>
+
+    <div class="section-title" id="sectionTitle">Ulang Tahun Hari Ini</div>
+
+    <div class="students-list" id="studentsList"></div>
+
+    <footer>© 2025 SMP Negeri 6 Kalukku · 248 Siswa · 21 Guru & Staf</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
